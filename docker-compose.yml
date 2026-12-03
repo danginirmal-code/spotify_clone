@@ -1,38 +1,32 @@
-
 services:
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-
-    container_name: spotify-backend
-
+    container_name: spotify-frontend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
     ports:
       - "5000:5000"
-
-    env_file:
-      - path: ./backend/.env
-        required: true
-
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-
-    restart: unless-stopped
+    networks:
+      - spotify-network
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-      args:
-        VITE_CLERK_PUBLISHABLE_KEY: ${VITE_CLERK_PUBLISHABLE_KEY}
-
-    container_name: spotify-frontend
-
+    container_name: spotify-backend
+    restart: unless-stopped
+    env_file:
+      - ./frontend/.env
     ports:
-      - "5173:80"
-
+      - "3000:80"
     depends_on:
       - backend
+    networks:
+      - spotify-network
 
-    restart: unless-stopped
+networks:
+  spotify-network:
+    driver: bridge
