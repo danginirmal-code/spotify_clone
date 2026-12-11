@@ -1,3 +1,4 @@
+
 services:
   backend:
     build:
@@ -16,6 +17,8 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        VITE_CLERK_PUBLISHABLE_KEY: ${VITE_CLERK_PUBLISHABLE_KEY}
     container_name: spotify-frontend
     restart: unless-stopped
     env_file:
